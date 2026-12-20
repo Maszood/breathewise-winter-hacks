@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10243a">
+  <title>BreatheWise AI | Winter air companion</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">B</span><span>BreatheWise<span class="brand-dot">.</span><small>WINTER AIR COMPANION</small></span></a>
+    <div class="top-right"><span class="live-dot"></span> LIVE AIR QUALITY <span class="top-divider"></span><span id="todayLabel">TODAY</span></div>
+  </header>
+
+  <main class="shell">
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow"><span>✦</span> WINTER HACKS 2026 PROJECT</div>
+        <h1>Breathe better.<br><em>Plan smarter.</em></h1>
+        <p>Winter air can change quickly. Get a clear picture of your local air quality and find a better time to step outside.</p>
+      </div>
+      <div class="hero-orb"><div class="orb-inner">❄</div><span class="orb-caption">A little clarity<br>for every breath.</span></div>
+    </section>
+
+    <section class="search-panel">
+      <div class="search-label">YOUR LOCATION</div>
+      <div class="search-row">
+        <div class="input-wrap"><span>⌕</span><input id="cityInput" value="Vadodara" placeholder="Enter city or town" autocomplete="off"><button id="clearBtn" aria-label="Clear">×</button></div>
+        <button id="searchBtn" class="primary-btn">Check air quality <span>→</span></button>
+        <button id="locBtn" class="location-btn" title="Use my location">◎</button>
+      </div>
+      <div id="status" class="status">Checking the latest air quality…</div>
+    </section>
+
+    <section id="dashboard" class="dashboard hidden">
+      <div class="section-heading"><div><div class="eyebrow">YOUR AIR SNAPSHOT</div><h2 id="placeName">Vadodara, India</h2></div><div class="updated" id="updatedAt">Updated just now</div></div>
+      <div class="metrics-grid">
+        <article class="aqi-card">
+          <div class="card-top"><span>US AQI</span><span class="tiny-pill">CURRENT</span></div>
+          <div class="aqi-main"><strong id="aqiValue">--</strong><span id="aqiStatus" class="aqi-status">Loading</span></div>
+          <p id="aqiAdvice">Loading your local air-quality guidance.</p>
+          <div class="aqi-scale"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="scale-labels"><span>Good</span><span>Hazardous</span></div>
+        </article>
+        <article class="metric-card"><div class="metric-icon">◌</div><span class="metric-name">PM2.5</span><strong><span id="pm25">--</span><small> μg/m³</small></strong><p>Fine particles that can travel deep into the lungs.</p></article>
+        <article class="metric-card"><div class="metric-icon">◍</div><span class="metric-name">PM10</span><strong><span id="pm10">--</span><small> μg/m³</small></strong><p>Coarse particles such as dust and smoke.</p></article>
+        <article class="metric-card"><div class="metric-icon">⌁</div><span class="metric-name">Ozone</span><strong><span id="ozone">--</span><small> μg/m³</small></strong><p>Ground-level ozone can irritate airways.</p></article>
+      </div>
+
+      <div class="content-grid">
+        <article class="panel forecast-panel">
+          <div class="panel-heading"><div><div class="eyebrow">LOOK AHEAD</div><h3>Next 24 hours</h3></div><span class="subtle-tag">HOURLY AQI</span></div>
+          <div id="chart" class="chart"></div>
+          <div class="chart-legend"><span><i class="legend-dot"></i> Forecast US AQI</span><span>Lower is generally better</span></div>
+        </article>
+        <article class="panel recommendation-panel">
+          <div class="panel-heading"><div><div class="eyebrow">YOUR SMART WINDOW</div><h3>When to step out</h3></div><span class="sparkle">✦</span></div>
+          <div class="window-time" id="bestWindow">Calculating…</div>
+          <div class="window-rating" id="windowRating">Finding the better air-quality window</div>
+          <p id="windowReason">We compare the upcoming hourly AQI values to find a relatively better time for outdoor activity.</p>
+          <div class="recommendation-divider"></div>
+          <div class="tip-title">WINTER WELLNESS TIP</div>
+          <p id="personalTip">Keep checking local conditions before longer outdoor activities.</p>
+        </article>
+      </div>
+
+      <article class="panel action-panel">
+        <div><div class="eyebrow">SMALL STEPS, BETTER DAYS</div><h3>What should you do today?</h3><p id="actionIntro">A few practical steps based on the current air-quality reading.</p></div>
+        <div class="action-list" id="actionList"></div>
+      </article>
+      <div class="source-note">Data: Open-Meteo Air Quality API · Forecasts are estimates and may change. <span>Not medical advice.</span></div>
+      <div class="save-row"><span>Was this check useful?</span><button id="saveBtn" class="save-btn">Save my check-in ↗</button><span id="saveStatus"></span></div>
+    </section>
+    <section id="errorBox" class="error-box hidden"></section>
+  </main>
+  <footer><span>BreatheWise<span class="brand-dot">.</span></span><span>Built to make winter a little easier.</span><span>WINTER HACKS 2026</span></footer>
+  <script src="app.js"></script>
+</body>
+</html>
